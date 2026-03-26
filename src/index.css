@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 72% 12%;
+    --foreground: 0 0% 100%;
+
+    --card: 216 60% 15%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 216 60% 15%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 45 100% 50%;
+    --primary-foreground: 216 72% 12%;
+
+    --secondary: 213 55% 30%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 216 50% 20%;
+    --muted-foreground: 210 20% 70%;
+
+    --accent: 213 55% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 40% 25%;
+    --input: 213 40% 25%;
+    --ring: 45 100% 50%;
+
+    --radius: 0.75rem;
+
+    --tazzu-blue: 213 72% 23%;
+    --tazzu-blue-deep: 216 72% 12%;
+    --tazzu-blue-light: 213 55% 30%;
+    --tazzu-black: 0 0% 4%;
+    --tazzu-cheese: 45 100% 50%;
+    --tazzu-cheese-glow: 40 100% 60%;
+    --tazzu-white: 0 0% 100%;
+
+    --font-heading: 'Anton', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --shadow-cheese: 0 0 30px hsl(45 100% 50% / 0.3);
+    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.4);
+    --shadow-card-hover: 0 16px 48px hsl(0 0% 0% / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+}
+
+@layer utilities {
+  .text-gradient-cheese {
+    background: linear-gradient(135deg, hsl(var(--tazzu-cheese)), hsl(var(--tazzu-cheese-glow)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-checkered {
+    background-image: 
+      repeating-conic-gradient(
+        hsl(var(--tazzu-blue-light) / 0.15) 0% 25%,
+        transparent 0% 50%
+      );
+    background-size: 24px 24px;
+  }
+
+  .glow-cheese {
+    box-shadow: var(--shadow-cheese);
+  }
+
+  .overlay-dark {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--tazzu-black) / 0.7) 0%,
+      hsl(var(--tazzu-blue-deep) / 0.85) 100%
+    );
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(45 100% 50% / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(45 100% 50% / 0.5); }
+}
+
+@keyframes vibrate {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-1px); }
+  75% { transform: translateX(1px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.btn-vibrate:hover {
+  animation: vibrate 0.15s linear 3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
